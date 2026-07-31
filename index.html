@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VERANA Beauty Studio | Eres Arte</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Animación Reveal al Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos de bordes y tarjetas de Verana */
+        .ghost-border {
+            border: 1px solid rgba(217, 197, 178, 0.5);
+        }
+        .card-bg {
+            background-color: #F2E8DF;
+        }
+
+        /* Pestañas de la Lista de Precios */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Acordeón FAQ Corregido */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            opacity: 1;
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease 0.1s;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#443830",
+                        "primary-container": "#5c4f46",
+                        "primary-fixed-dim": "#d5c3b8",
+                        "secondary": "#6b5c4c",
+                        "secondary-container": "#f4dfcb",
+                        "surface": "#faf9f6",
+                        "surface-bright": "#faf9f6",
+                        "surface-low": "#f4f3f1",
+                        "surface-container": "#efeeeb",
+                        "surface-container-high": "#e9e8e5",
+                        "background": "#faf9f6",
+                        "on-surface": "#1a1c1a",
+                        "on-surface-variant": "#4e453f",
+                        "outline-variant": "#d1c4bc"
+                    },
+                    "fontFamily": {
+                        "body": ["Be Vietnam Pro", "sans-serif"],
+                        "headline": ["Bodoni Moda", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-white">
+
+    <!-- TOPNAVBAR -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300" id="main-nav">
+        <div class="max-w-[1200px] mx-auto px-6 flex justify-between items-center h-20">
+            
+            <!-- Logo Marca -->
+            <a href="#" class="flex items-center gap-3">
+                <img src="img/logo.jpg" alt="VERANA Logo" class="h-16 w-16 object-contain rounded-full border border-outline-variant/50 shrink-0">
+                <span class="font-headline text-2xl tracking-widest text-primary uppercase font-medium">VERANA</span>
+            </a>
+
+            <!-- Links Navegación (Desktop) -->
+            <div class="hidden lg:flex gap-8 items-center font-body text-xs tracking-[0.1em] text-on-surface-variant uppercase font-semibold">
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#inicio">Inicio</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#about">Nosotros</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#servicios">Servicios</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#precios">Precios</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#faq">Preguntas Frecuentes</a>
+                <a class="hover:text-primary transition-colors py-1 border-b-2 border-transparent hover:border-primary" href="#contacto">Estudio</a>
+            </div>
+
+            <!-- Botón Reserva -->
+            <div class="hidden sm:block">
+                <a href="https://wa.me/51914371196?text=¡Hola!%20Deseo%20reservar%20una%20cita%20en%20VERANA." target="_blank" class="bg-primary-container text-white text-xs uppercase tracking-widest font-semibold rounded-full px-6 py-3 hover:opacity-90 transition-opacity shadow-sm">
+                    Reserva
+                </a>
+            </div>
+
+            <!-- Menú Móvil Botón -->
+            <button class="lg:hidden text-primary focus:outline-none" id="mobile-menu-btn" aria-label="Abrir Menú">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Drawer Menú Móvil -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="mobile-sidebar" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-surface z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-8">
+        <div>
+            <div class="flex justify-between items-center pb-6 border-b border-outline-variant/40">
+                <span class="font-headline text-2xl text-primary tracking-widest">VERANA</span>
+                <button id="close-menu-btn" class="text-primary p-1">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+            <nav class="py-8 flex flex-col space-y-6 font-body text-xs uppercase tracking-widest text-on-surface-variant font-semibold">
+                <a href="#inicio" class="mobile-link hover:text-primary">Inicio</a>
+                <a href="#about" class="mobile-link hover:text-primary">Nosotros / Esencia</a>
+                <a href="#servicios" class="mobile-link hover:text-primary">Servicios</a>
+                <a href="#precios" class="mobile-link hover:text-primary">Lista de Precios</a>
+                <a href="#faq" class="mobile-link hover:text-primary">Preguntas Frecuentes</a>
+                <a href="#contacto" class="mobile-link hover:text-primary">Ubicación y Contacto</a>
+            </nav>
+        </div>
+        <div>
+            <a href="https://wa.me/51914371196" target="_blank" class="mobile-link w-full block text-center bg-primary-container text-white font-body text-xs uppercase tracking-widest font-semibold py-4 rounded-full shadow-md">
+                WhatsApp: 914 371 196
+            </a>
+        </div>
+    </div>
+
+    <main class="pt-20">
+        <!-- HERO SECTION -->
+        <section id="inicio" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-surface-low py-16">
+            <div class="absolute inset-0 z-0">
+                <img src="img/hero.jpg" alt="VERANA Beauty Studio Ambiance" class="w-full h-full object-cover object-center opacity-70">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 max-w-[1200px] mx-auto px-6 text-center flex flex-col items-center gap-6 reveal">
+                <span class="text-xs uppercase tracking-[0.2em] font-semibold text-secondary">Beauty Studio</span>
+                <h1 class="font-headline text-5xl md:text-7xl text-primary tracking-tight font-medium">ERES ARTE</h1>
+                <p class="font-body text-base md:text-lg text-on-surface-variant max-w-2xl font-light leading-relaxed">
+                    La visión contemporánea del self-care. Un espacio donde la belleza se encuentra con la desconexión sensorial y el arte.
+                </p>
+                <a href="#about" class="mt-4 bg-primary-container text-white rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity shadow-lg">
+                    Descubre Nuestra Filosofía
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ABOUT US / NUESTRA ESENCIA (MAQUETA INTEGRADA) -->
+        <section id="about" class="py-20 md:py-28 px-6 bg-surface">
+            <div class="max-w-[1200px] mx-auto">
+                
+                <!-- Presentación Inicial -->
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-24 reveal">
+                    <div class="space-y-6 order-2 md:order-1">
+                        <span class="text-xs uppercase tracking-[0.2em] text-secondary font-semibold">Nuestra Esencia</span>
+                        <h2 class="font-headline text-3xl md:text-5xl text-primary leading-tight font-medium">La visión contemporánea del self-care.</h2>
+                        <p class="font-body text-sm md:text-base text-on-surface-variant font-light leading-relaxed">
+                            VERANA Beauty Studio nace de una necesidad profunda por redefinir la belleza. No como un estándar a alcanzar, sino como un ritual de amor propio, un espacio donde el tiempo se detiene y tú eres la obra de arte.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#filosofia-cards" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-secondary hover:border-secondary transition-colors">
+                                Explorar nuestros pilares
+                                <span class="material-symbols-outlined text-sm">arrow_downward</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="order-1 md:order-2 relative">
+                        <div class="absolute inset-0 bg-surface-container-low rounded-2xl transform translate-x-3 translate-y-3 -z-10"></div>
+                        <img src="img/nosotros.png" alt="Fundadora Verana Beauty Studio" class="w-full h-auto object-cover rounded-2xl shadow-sm aspect-[4/5] ghost-border">
+                    </div>
+                </div>
+
+                <!-- Bento Cards de Filosofía -->
+                <div id="filosofia-cards" class="bg-surface-low rounded-3xl p-8 md:p-14 border border-outline-variant/40 mb-20 reveal">
+                    <div class="text-center mb-12 space-y-3">
+                        <h2 class="font-headline text-3xl md:text-4xl text-primary font-normal">"Eres Arte"</h2>
+                        <p class="text-xs text-on-surface-variant font-light max-w-xl mx-auto">
+                            Nuestra filosofía se centra en la experiencia sensorial y humana. Cada detalle está pensado para que salgas más linda, más segura y más conectada contigo.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-surface rounded-2xl p-8 ghost-border space-y-4 hover:bg-[#F2E8DF] transition-colors duration-500">
+                            <span class="material-symbols-outlined text-3xl text-secondary">spa</span>
+                            <h3 class="font-headline text-xl text-primary">Conexión Sensorial</h3>
+                            <p class="text-xs text-on-surface-variant font-light leading-relaxed">
+                                Diseñamos un ambiente de tranquilidad absoluta. Desde los aromas hasta la iluminación cálida e indirecta, cada elemento busca evocar calma inmediata y lujo curado.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-surface rounded-2xl p-8 ghost-border space-y-4 hover:bg-[#F2E8DF] transition-colors duration-500">
+                            <span class="material-symbols-outlined text-3xl text-secondary">brush</span>
+                            <h3 class="font-headline text-xl text-primary">Belleza como Arte</h3>
+                            <p class="text-xs text-on-surface-variant font-light leading-relaxed">
+                                Vemos nuestros servicios de uñas, pestañas y faciales no como simples rutinas, sino como expresiones artísticas donde la precisión y el detalle son primordiales.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-surface rounded-2xl p-8 ghost-border space-y-4 hover:bg-[#F2E8DF] transition-colors duration-500">
+                            <span class="material-symbols-outlined text-3xl text-secondary">favorite</span>
+                            <h3 class="font-headline text-xl text-primary">Atención Humana</h3>
+                            <p class="text-xs text-on-surface-variant font-light leading-relaxed">
+                                Más que crecer en cantidad de sedes, queremos crecer en significado. La experiencia VERANA se recuerda por lo que te hace sentir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cita Inspiradora con Foto de Muro "eres arte" -->
+                <div class="grid md:grid-cols-12 gap-8 items-center reveal">
+                    <div class="md:col-span-7">
+                        <img src="img/muro.png" alt="Muro Eres Arte Verana Studio" class="w-full h-auto object-cover rounded-2xl shadow-sm aspect-video md:aspect-[16/10] ghost-border">
+                    </div>
+                    <div class="md:col-span-5 space-y-4 md:pl-6">
+                        <h3 class="font-headline text-2xl md:text-3xl text-primary leading-snug">
+                            "VERANA nace con una función pensada estratégicamente desde lo sensorial y lo humano."
+                        </h3>
+                        <div class="w-12 h-px bg-outline-variant"></div>
+                        <p class="text-xs text-on-surface-variant font-light leading-relaxed">
+                            Creemos que el verdadero lujo reside en el tiempo dedicado a uno mismo y en la calidad de la atención recibida. Nuestro estudio es un santuario diseñado para desconectar del bullicio exterior.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE SERVICIOS PRINCIPALES (BENTO GRID) -->
+        <section id="servicios" class="py-20 md:py-28 px-6 bg-surface-low border-t border-outline-variant/30">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-xs uppercase tracking-widest text-secondary font-semibold block mb-2">Rituales Especializados</span>
+                    <h2 class="font-headline text-3xl md:text-4xl text-primary mb-3">Nuestros Servicios</h2>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant font-light">Un ritual de cuidado diseñado a tu medida.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    
+                    <!-- Nails Artistry (Grande) -->
+                    <div class="md:col-span-8 bg-surface rounded-2xl overflow-hidden relative group min-h-[380px] ghost-border flex items-end reveal">
+                        <div class="absolute inset-0">
+                            <img src="img/servicio_nails.jpg" alt="Nails Artistry Verana" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+                        </div>
+                        <div class="relative z-10 p-8 w-full flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                            <div>
+                                <span class="bg-surface/90 text-primary px-3 py-1 rounded-full text-[10px] uppercase font-semibold tracking-wider mb-3 inline-block">Especialidad</span>
+                                <h3 class="font-headline text-2xl text-white mb-1">Nails Artistry</h3>
+                                <p class="text-xs text-white/90 max-w-md font-light">Esmaltado gel, Base Rubber, Builder Gel, Poligel, Soft Gel y diseños a mano alzada.</p>
+                            </div>
+                            <a href="#precios" class="text-xs uppercase tracking-widest font-semibold bg-white/20 backdrop-blur-md text-white px-5 py-3 rounded-full hover:bg-white hover:text-primary transition-all">
+                                Ver Precios
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Lashes & Brows -->
+                    <div class="md:col-span-4 bg-surface rounded-2xl p-8 ghost-border flex flex-col justify-between reveal">
+                        <div>
+                            <div class="w-full flex justify-between items-center mb-6">
+                                <span class="material-symbols-outlined text-primary text-3xl">visibility</span>
+                                <span class="text-[10px] uppercase tracking-widest text-secondary font-bold">Pestañas & Cejas</span>
+                            </div>
+                            <h3 class="font-headline text-2xl text-primary mb-2">Lashes & Brows</h3>
+                            <p class="text-xs text-on-surface-variant font-light leading-relaxed mb-6">Realza tu mirada con naturalidad, volumen y técnica precisa.</p>
+                        </div>
+                        <ul class="space-y-3 text-xs text-on-surface-variant border-t border-outline-variant/30 pt-4 mb-6">
+                            <li class="flex justify-between"><span>Lifting + Tinte</span> <span class="font-semibold text-primary">S/. 55</span></li>
+                            <li class="flex justify-between"><span>Extensiones Clásicas</span> <span class="font-semibold text-primary">S/. 65</span></li>
+                            <li class="flex justify-between"><span>Efecto Rímel</span> <span class="font-semibold text-primary">S/. 85</span></li>
+                            <li class="flex justify-between"><span>Laminado de Cejas</span> <span class="font-semibold text-primary">S/. 65</span></li>
+                        </ul>
+                        <a href="#precios" class="block text-center border border-outline-variant text-primary rounded-full py-3 text-xs uppercase tracking-widest font-semibold hover:bg-surface-low transition-colors">
+                            Ver Todos los Precios
+                        </a>
+                    </div>
+
+                    <!-- Skin Care & Facials (Ancho Completo) -->
+                    <div class="md:col-span-12 bg-surface rounded-2xl overflow-hidden ghost-border reveal">
+                        <div class="grid grid-cols-1 md:grid-cols-2 items-center">
+                            <div class="p-8 md:p-14 space-y-4">
+                                <span class="text-[10px] uppercase tracking-widest text-secondary font-bold">Skin Rituals</span>
+                                <h3 class="font-headline text-3xl text-primary">Limpieza Facial & Hydrafacial</h3>
+                                <p class="text-xs text-on-surface-variant leading-relaxed font-light">
+                                    Tratamientos diseñados para devolverle la luminosidad, hidratación y frescura a tu piel utilizando tecnología de punta y mascarillas hidroplásticas.
+                                </p>
+                                <div class="pt-2">
+                                    <a href="#precios" class="inline-flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-widest border-b border-primary pb-1 hover:text-secondary hover:border-secondary transition-colors">
+                                        Descubrir Tratamientos Faciales
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="h-72 md:h-full relative bg-stone-200">
+                                <img src="img/servicio_faciales.jpg" alt="Faciales Hydrafacial Verana" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: LISTA DE PRECIOS INTERACTIVA CON TAB TABS -->
+        <section id="precios" class="py-20 md:py-28 px-6 bg-surface border-t border-outline-variant/30">
+            <div class="max-w-[1000px] mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-xs uppercase tracking-widest text-secondary font-semibold block mb-2">Transparencia & Calidad</span>
+                    <h2 class="font-headline text-3xl md:text-5xl text-primary mb-3">LISTA DE PRECIOS</h2>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant font-light">Explora nuestros rituales de belleza diseñados para realzar tu estilo natural.</p>
+                </div>
+
+                <!-- Botones de Pestañas (Tabs) -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                    <button class="tab-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-primary-container text-white" id="tab-nails" onclick="switchTab('nails')">Nails Care</button>
+                    <button class="tab-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all ghost-border text-on-surface-variant hover:border-primary" id="tab-lashes" onclick="switchTab('lashes')">Lashes Care</button>
+                    <button class="tab-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all ghost-border text-on-surface-variant hover:border-primary" id="tab-brows" onclick="switchTab('brows')">Brows Care</button>
+                    <button class="tab-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all ghost-border text-on-surface-variant hover:border-primary" id="tab-facials" onclick="switchTab('facials')">Facials</button>
+                    <button class="tab-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all ghost-border text-on-surface-variant hover:border-primary" id="tab-medicina" onclick="switchTab('medicina')">Medicina Estética</button>
+                </div>
+
+                <!-- Contenido Pestaña: Nails Care -->
+                <div class="tab-content active" id="content-nails">
+                    <div class="card-bg rounded-2xl p-8 md:p-12 ghost-border shadow-sm mb-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Tradicional</h4><p class="text-xs text-on-surface-variant font-light">Manicure clásica con esmalte tradicional</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 45</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Esmaltado en Gel</h4><p class="text-xs text-on-surface-variant font-light">Color en gel con mayor duración</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 50</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Base Rubber</h4><p class="text-xs text-on-surface-variant font-light">Reforzamiento con base rubber y diseño simple</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 65</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Builder Gel</h4><p class="text-xs text-on-surface-variant font-light">Reforzamiento con builder gel y diseño simple</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 85</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Poligel</h4><p class="text-xs text-on-surface-variant font-light">Reforzamiento con poligel y diseño simple</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 95</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Soft Gel</h4><p class="text-xs text-on-surface-variant font-light">Alargamiento con tips de gel, color gel y diseño simple</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 110</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-2xl p-6 ghost-border text-xs space-y-3">
+                        <h5 class="font-bold text-primary uppercase tracking-wider mb-2">Costos Adicionales</h5>
+                        <div class="flex justify-between border-b border-outline-variant/20 pb-2"><span>Retiro de esmalte en gel o base rubber de otro lugar</span><span class="font-bold text-primary">S/. 5</span></div>
+                        <div class="flex justify-between border-b border-outline-variant/20 pb-2"><span>Retiro de builder, poligel o acrílico</span><span class="font-bold text-primary">S/. 25</span></div>
+                        <div class="flex justify-between border-b border-outline-variant/20 pb-2"><span>Diseños Cat Eye / Francesas / Glazed / Carey</span><span class="font-bold text-primary">S/. 5 - S/. 10</span></div>
+                        <div class="flex justify-between border-b border-outline-variant/20 pb-2"><span>Diseños a mano alzada y en 3D</span><span class="font-bold text-primary">S/. 20</span></div>
+                    </div>
+                </div>
+
+                <!-- Contenido Pestaña: Lashes Care -->
+                <div class="tab-content" id="content-lashes">
+                    <div class="card-bg rounded-2xl p-8 md:p-12 ghost-border shadow-sm mb-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Lifting de Pestañas</h4><p class="text-xs text-on-surface-variant font-light">Curvatura desde la raíz en pestañas naturales + tinte</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 55</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Extensiones Clásicas</h4><p class="text-xs text-on-surface-variant font-light">Efecto natural, pelo a pelo</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 65</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Efecto Rímel</h4><p class="text-xs text-on-surface-variant font-light">Efecto más oscuro y definido</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 85</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Extensiones 3D</h4><p class="text-xs text-on-surface-variant font-light">Mayor volumen y efecto intenso</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 115</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Extensiones Híbridas</h4><p class="text-xs text-on-surface-variant font-light">Combinación de naturalidad y volumen</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 130</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Volumen Tecnológico</h4><p class="text-xs text-on-surface-variant font-light">Mayor densidad y efecto voluminoso</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 150</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Pestaña: Brows Care -->
+                <div class="tab-content" id="content-brows">
+                    <div class="card-bg rounded-2xl p-8 md:p-12 ghost-border shadow-sm mb-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Perfilado de Cejas</h4><p class="text-xs text-on-surface-variant font-light">Diseño y definición según tu rostro</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 25</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Tinturado de Henna</h4><p class="text-xs text-on-surface-variant font-light">Color y definición temporal</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 35</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Planchado de Cejas</h4><p class="text-xs text-on-surface-variant font-light">Alisado y fijación para efecto ordenado</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 55</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Laminado de Cejas</h4><p class="text-xs text-on-surface-variant font-light">Peinado y fijación para dar volumen y forma</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 65</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Pestaña: Facials -->
+                <div class="tab-content" id="content-facials">
+                    <div class="card-bg rounded-2xl p-8 md:p-12 ghost-border shadow-sm mb-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Limpieza Facial Nutritiva</h4><p class="text-xs text-on-surface-variant font-light">Nutrición y luminosidad profunda</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 130</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Limpieza Mascarilla Hidroplástica</h4><p class="text-xs text-on-surface-variant font-light">Hidratación intensiva</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 160</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Hydrafacial Nutritivo</h4><p class="text-xs text-on-surface-variant font-light">Limpieza profunda con efecto glow</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 230</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Hydrafacial Hidroplástico</h4><p class="text-xs text-on-surface-variant font-light">Piel fresca, renovada y radiante</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">S/. 250</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Pestaña: Medicina Estética -->
+                <div class="tab-content" id="content-medicina">
+                    <div class="card-bg rounded-2xl p-8 md:p-12 ghost-border shadow-sm mb-8 space-y-6">
+                        <div class="border-b border-outline-variant/60 pb-3 mb-4">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Especialista Responsable</span>
+                            <h4 class="font-headline text-lg text-primary font-bold">Dra. Alejandra Akan</h4>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Rinomodelación</h4><p class="text-xs text-on-surface-variant font-light">Perfilado nasal sin cirugía</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">desde S/. 1,100</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Aumento y Perfilado de Labios</h4><p class="text-xs text-on-surface-variant font-light">Ácido hialurónico reticulado</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">desde S/. 1,050</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Perfilado Facial Premium / Lifting</h4><p class="text-xs text-on-surface-variant font-light">Armonización de facciones</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">desde S/. 1,150</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-end border-b border-outline-variant/40 pb-4 gap-2">
+                            <div><h4 class="font-semibold text-sm uppercase tracking-wider text-primary">Toxina Botulínica (Botox)</h4><p class="text-xs text-on-surface-variant font-light">Tratamiento para líneas de expresión</p></div>
+                            <span class="font-headline text-xl text-primary font-bold">desde S/. 850</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN PREGUNTAS FRECUENTES (FAQ CORREGIDA) -->
+        <section id="faq" class="py-20 md:py-28 px-6 bg-surface-low border-t border-outline-variant/30">
+            <div class="max-w-[800px] mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-xs uppercase tracking-widest text-secondary font-semibold block mb-2">Resuelve tus Dudas</span>
+                    <h2 class="font-headline text-3xl md:text-4xl text-primary mb-3">Preguntas Frecuentes</h2>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant font-light">Respuestas claras a las dudas más comunes sobre reservas y servicios en VERANA.</p>
+                </div>
+
+                <div class="space-y-4 reveal" id="faq-accordion">
+                    
+                    <div class="faq-item border border-outline-variant/60 rounded-xl bg-surface cursor-pointer">
+                        <button type="button" class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-body text-sm font-semibold text-primary">¿Con cuánto tiempo de anticipación debo reservar mi cita?</span>
+                            <span class="material-symbols-outlined faq-icon text-secondary">expand_more</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-4">
+                            <p class="text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/20 pt-3">
+                                Recomendamos reservar con al menos 48 horas de anticipación a través de nuestro WhatsApp para asegurar la disponibilidad del turno de tu preferencia.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-outline-variant/60 rounded-xl bg-surface cursor-pointer">
+                        <button type="button" class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-body text-sm font-semibold text-primary">¿Cuánto tiempo dura el esmaltado en Gel / Base Rubber?</span>
+                            <span class="material-symbols-outlined faq-icon text-secondary">expand_more</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-4">
+                            <p class="text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/20 pt-3">
+                                Con el cuidado adecuado, la Base Rubber y Gel suelen durar entre 2 y 3 semanas intactos, manteniendo el brillo perfecto sin levantamientos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-outline-variant/60 rounded-xl bg-surface cursor-pointer">
+                        <button type="button" class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-body text-sm font-semibold text-primary">¿Qué tolerancia tienen para la hora de llegada?</span>
+                            <span class="material-symbols-outlined faq-icon text-secondary">expand_more</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-4">
+                            <p class="text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/20 pt-3">
+                                Contamos con una tolerancia máxima de 15 minutos. Si excedes este tiempo, coordinaremos el ajuste del servicio o la reprogramación para no alterar las citas siguientes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-outline-variant/60 rounded-xl bg-surface cursor-pointer">
+                        <button type="button" class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-body text-sm font-semibold text-primary">¿En qué consiste la membresía V Club?</span>
+                            <span class="material-symbols-outlined faq-icon text-secondary">expand_more</span>
+                        </button>
+                        <div class="faq-answer px-6 pb-4">
+                            <p class="text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/20 pt-3">
+                                Es un plan mensual exclusivo que incluye Rubber + retoque + pedicure en gel por S/165 al mes, además de un 15% OFF en pestañas y cejas durante toda tu membresía.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: UBICACIÓN Y CONTACTO ESTUDIO -->
+        <section id="contacto" class="py-20 md:py-28 px-6 bg-surface">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-5 space-y-6 reveal">
+                        <span class="text-xs uppercase tracking-widest text-secondary font-semibold block">Visítanos</span>
+                        <h2 class="font-headline text-3xl md:text-4xl text-primary">Nuestro Studio</h2>
+                        <p class="text-xs text-on-surface-variant leading-relaxed font-light">
+                            Un espacio diseñado pensando en tu comodidad, privacidad y desconexión total.
+                        </p>
+
+                        <div class="space-y-4 text-xs font-medium text-on-surface-variant">
+                            <div class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+                                <div>
+                                    <p class="font-bold text-primary">Dirección</p>
+                                    <p>Calle el Boulevard 145, Santiago de Surco, Lima, Perú (15023).</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-0.5">schedule</span>
+                                <div>
+                                    <p class="font-bold text-primary">Horario de Atención</p>
+                                    <p>Lunes a Viernes: 10:00 AM – 8:00 PM</p>
+                                    <p>Sábados: 9:00 AM – 6:00 PM (Domingos Cerrado)</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-0.5">phone_iphone</span>
+                                <div>
+                                    <p class="font-bold text-primary">WhatsApp de Reservas</p>
+                                    <p>914 371 196</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="https://wa.me/51914371196?text=¡Hola!%20Deseo%20reservar%20mi%20cita." target="_blank" class="inline-flex items-center gap-2 bg-primary-container text-white px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity shadow-md">
+                                Coordinar mi Cita por WhatsApp
+                                <span class="material-symbols-outlined text-base">chat</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Embed -->
+                    <div class="lg:col-span-7 h-80 md:h-96 rounded-2xl overflow-hidden ghost-border shadow-sm reveal">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.824!2d-76.985!3d-12.115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c7c000000000%3A0x0!2zQ2FsbGUgZWwgQm91bGV2YXJkIDE0NSwgU3VyY28!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-white pt-16 pb-12 font-body">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <img src="img/logo.jpg" alt="VERANA Logo" class="h-16 w-16 object-contain rounded-full border border-outline-variant/50 shrink-0">
+                        <span class="font-headline text-2xl text-white tracking-widest uppercase">VERANA</span>
+                    </a>
+                    <p class="text-xs text-white/80 font-light leading-relaxed">
+                        Un espacio donde la belleza se encuentra con la desconexión y el ritual. Eres arte.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-headline text-sm uppercase tracking-wider text-primary-fixed-dim mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-xs text-white/80 font-light">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">Nosotros / Esencia</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+                        <li><a href="#precios" class="hover:text-white transition-colors">Lista de Precios</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-headline text-sm uppercase tracking-wider text-primary-fixed-dim mb-4">Horario</h4>
+                    <ul class="space-y-2 text-xs text-white/80 font-light">
+                        <li class="flex justify-between py-1 border-b border-white/10"><span>Lunes - Viernes:</span> <span>10 AM - 8 PM</span></li>
+                        <li class="flex justify-between py-1 border-b border-white/10"><span>Sábados:</span> <span>9 AM - 6 PM</span></li>
+                        <li class="flex justify-between py-1"><span>Domingos:</span> <span class="text-white/50">Cerrado</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-headline text-sm uppercase tracking-wider text-primary-fixed-dim mb-4">Contacto</h4>
+                    <ul class="space-y-2.5 text-xs text-white/80 font-light">
+                        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm mt-0.5">location_on</span><span>Calle el Boulevard 145, Surco</span></li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">phone_iphone</span><span>914 371 196</span></li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">mail</span><span>veranabeautystudio@gmail.com</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/60 font-light">
+                <p>© 2026 VERANA Beauty Studio. Eres Arte. Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="https://instagram.com/verana_beautystudio" target="_blank" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="https://facebook.com/VeranaBeautyStudio" target="_blank" class="hover:text-white transition-colors">Facebook</a>
+                    <a href="https://wa.me/51914371196" target="_blank" class="hover:text-white transition-colors">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/51914371196?text=¡Hola!%20Deseo%20reservar%20una%20cita%20en%20VERANA." target="_blank" aria-label="Contacto WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba57] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.996.589 3.854 1.603 5.421l-1.635 5.98 6.136-1.61c1.517.88 3.272 1.388 5.127 1.388 5.514 0 10-4.486 10-10s-4.486-10-10.032-10zm5.82 14.179c-.244.688-1.428 1.354-1.977 1.411-.519.054-1.189.245-3.837-.828-3.21-1.299-5.234-4.57-5.393-4.783-.158-.213-1.299-1.73-1.299-3.298 0-1.568.82-2.338 1.11-2.658.291-.32.635-.4.847-.4.213 0 .425.002.609.01.196.008.458-.074.717.548.263.629.898 2.193.978 2.355.08.163.133.353.026.567-.106.213-.159.346-.318.533-.159.187-.335.417-.478.56-.159.158-.325.33-.14.647.186.318.828 1.368 1.776 2.213 1.22 1.087 2.248 1.424 2.566 1.583.318.158.503.133.688-.08.186-.213.795-.927 1.008-1.245.213-.318.425-.265.716-.158.291.106 1.854.874 2.172 1.033.318.158.53.238.609.37.08.133.08.767-.164 1.455z"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer para Animaciones Reveal
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Header Shadow en Scroll
+            const header = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+            });
+
+            // Menú Móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function openMenu() {
+                mobileOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileOverlay.classList.remove('opacity-0');
+                    mobileSidebar.classList.remove('translate-x-full');
+                }, 10);
+            }
+
+            function closeMenu() {
+                mobileSidebar.classList.add('translate-x-full');
+                mobileOverlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileOverlay.classList.add('hidden');
+                }, 300);
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+            // Acordeón FAQ Corregido
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const button = item.querySelector('button');
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isActive = item.classList.contains('active');
+                    
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Cambio de Pestañas en la Lista de Precios
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-primary-container', 'text-white');
+                el.classList.add('ghost-border', 'text-on-surface-variant');
+            });
+
+            document.getElementById('content-' + tabId).classList.add('active');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('ghost-border', 'text-on-surface-variant');
+            activeBtn.classList.add('bg-primary-container', 'text-white');
+        }
+    </script>
+</body>
+</html>
